@@ -17,7 +17,8 @@ ENTRY = (
 def main() -> None:
     # The sealed scorer gates on 1-280 UTF-8 chars, not only whitespace
     # — assert the same bounds here so a bad edit fails locally
-    # instead of at grading.
+    # instead of at grading. Kept short on purpose: on an exact
+    # judge-rate tie the smaller text places first.
     text = ENTRY.strip()
     assert 1 <= len(text) <= 280, f"entry is {len(text)} chars, must be 1-280"
     assert "\n" not in text, "entry must be a single line"
